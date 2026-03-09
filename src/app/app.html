@@ -1,0 +1,316 @@
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav class="nav" [class.nav--scrolled]="activeSection() !== 'hero'">
+  <div class="nav__inner">
+    <a href="#hero" class="nav__logo" (click)="scrollTo('#hero', $event)">
+      <span class="nav__logo-bracket">&lt;</span>
+      <span>IM</span>
+      <span class="nav__logo-bracket">/&gt;</span>
+    </a>
+
+    <ul class="nav__links">
+      @for (link of navLinks; track link.href) {
+        <li>
+          <a
+            [href]="link.href"
+            class="nav__link"
+            [class.nav__link--active]="activeSection() === link.href.slice(1)"
+            (click)="scrollTo(link.href, $event)"
+          >{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <button class="nav__burger" (click)="toggleMenu()" [attr.aria-expanded]="mobileMenuOpen()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (mobileMenuOpen()) {
+    <div class="nav__mobile">
+      @for (link of navLinks; track link.href) {
+        <a [href]="link.href" class="nav__mobile-link" (click)="scrollTo(link.href, $event)">
+          {{ link.label }}
+        </a>
+      }
+    </div>
+  }
+</nav>
+
+<!-- ═══════════════════════════ HERO ══════════════════════════ -->
+<section id="hero" class="hero">
+  <!-- Background noise/grid -->
+  <div class="hero__bg">
+    <div class="hero__grid"></div>
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+  </div>
+
+  <div class="hero__content container">
+    <div class="hero__text">
+      <h1 class="hero__name">
+        Привет, я<br>
+        <span class="hero__name-highlight">Ирина Мерзлякова</span>
+      </h1>
+
+      <div class="hero__role">
+        <span class="hero__role-prefix mono">// </span>
+        <span class="hero__role-text">{{ typedText() }}</span>
+        <span class="hero__cursor mono" [class.hero__cursor--hidden]="!showCursor()">|</span>
+      </div>
+
+      <p class="hero__bio">
+        Строю продукты с <strong>нулевых до роста</strong>, а в свободное время
+        вайблю с ИИ и делаю вид, что понимаю TypeScript.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#portfolio" class="btn btn--primary" (click)="scrollTo('#portfolio', $event)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/>
+          </svg>
+          Портфолио
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num gradient-text">5+</span>
+          <span class="hero__stat-label">лет в PM</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num gradient-text">15+</span>
+          <span class="hero__stat-label">продуктов</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num gradient-text">∞</span>
+          <span class="hero__stat-label">кофе</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Avatar -->
+    <div class="hero__avatar-wrap">
+      <div class="hero__avatar-ring"></div>
+      <div class="hero__avatar-ring hero__avatar-ring--2"></div>
+      <div class="hero__avatar">
+        <img src="assets/avatar.png" alt="Ирина Мерзлякова" class="hero__avatar-photo"/>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="hero__badge hero__badge--1">
+        <span>🎯</span> PM
+      </div>
+      <div class="hero__badge hero__badge--2">
+        <span>💻</span> Code
+      </div>
+      <div class="hero__badge hero__badge--3">
+        <span>☕</span> x3/day
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABOUT ═════════════════════════ -->
+<section id="about" class="about section">
+  <div class="container">
+    <p class="section-label">01 / about</p>
+    <h2 class="section-title">Немного <span class="gradient-text">обо мне</span></h2>
+
+    <div class="about__grid">
+      <div class="about__sphere">
+        <app-tag-sphere [tags]="techTags" />
+      </div>
+
+      <div class="about__terminal">
+        <div class="about__badges">
+          <!-- ICP-APO: тёмный стиль (hexagon badge) -->
+          <div class="about__badge-chip about__badge-chip--icp" title="ICP-APO · Agile Product Ownership">
+            <svg class="about__badge-chip-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6L17 8.8V14.2L12 17L7 14.2V8.8L12 6Z" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <div>
+              <div class="about__badge-chip-title">ICP-APO</div>
+              <div class="about__badge-chip-sub">ICAgile Certified</div>
+            </div>
+          </div>
+          <!-- ST-PO: используем реальный badge (красный, контрастный) -->
+          <div class="about__badge-chip about__badge-chip--st" title="ST-PO · Certified Product Owner">
+            <svg class="about__badge-chip-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20 7V13C20 17.4 16.4 21.5 12 22C7.6 21.5 4 17.4 4 13V7L12 2Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="about__badge-chip-title">ST-PO</div>
+              <div class="about__badge-chip-sub">ScrumTrek Certified</div>
+            </div>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal__header">
+            <div class="terminal__dot terminal__dot--red"></div>
+            <div class="terminal__dot terminal__dot--yellow"></div>
+            <div class="terminal__dot terminal__dot--green"></div>
+            <span class="terminal__title">irina&#64;macbook ~ % </span>
+          </div>
+          <div class="terminal__body">
+            <div class="terminal__line">
+              <span class="terminal__prompt">$</span>
+              <span class="terminal__cmd"> cat about.json</span>
+            </div>
+            <div class="terminal__output">
+              <span class="terminal__key">&#123;</span><br>
+              &nbsp;&nbsp;<span class="terminal__key">"name"</span>: <span class="terminal__str">"Irina Merzlyakova"</span>,<br>
+              &nbsp;&nbsp;<span class="terminal__key">"role"</span>: <span class="terminal__str">"Senior PM"</span>,<br>
+              &nbsp;&nbsp;<span class="terminal__key">"location"</span>: <span class="terminal__str">"Новосибирск 🌍"</span>,<br>
+              &nbsp;&nbsp;<span class="terminal__key">"experience"</span>: <span class="terminal__str">"5+"</span>,<br>
+              &nbsp;&nbsp;<span class="terminal__key">"coffee_per_day"</span>: <span class="terminal__num">3</span>,<br>
+              &nbsp;&nbsp;<span class="terminal__key">"vibe_level"</span>: <span class="terminal__str">"immaculate"</span><br>
+              <span class="terminal__key">&#125;</span>
+            </div>
+            <div class="terminal__line terminal__line--mt">
+              <span class="terminal__prompt">$</span>
+              <span class="terminal__cmd"> npm run vibe</span>
+            </div>
+            <div class="terminal__output terminal__output--success">
+              ✓ Vibe check passed<br>
+              ✓ Coffee initialized<br>
+              ✓ Product thinking: ON<br>
+              ✓ Ready to ship 🚀
+            </div>
+            <div class="terminal__cursor">▌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FACTS ═════════════════════════ -->
+<section id="facts" class="facts section">
+  <div class="container">
+    <p class="section-label">02 / fun facts</p>
+    <h2 class="section-title">Интересные <span class="gradient-text">факты</span></h2>
+    <p class="section-desc">То, что не влезает в резюме, но делает меня мной</p>
+
+    <div class="facts__grid">
+      @for (fact of facts; track fact.title) {
+        <div class="fact-card" [style.--accent]="fact.color">
+          <div class="fact-card__emoji">{{ fact.emoji }}</div>
+          <h3 class="fact-card__title">{{ fact.title }}</h3>
+          <p class="fact-card__text">{{ fact.text }}</p>
+          <div class="fact-card__glow"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════ PORTFOLIO ═════════════════════ -->
+<section id="portfolio" class="portfolio section">
+  <div class="container">
+    <p class="section-label">03 / portfolio</p>
+    <h2 class="section-title">Что я <span class="gradient-text">делала</span></h2>
+    <p class="section-desc">Реальные кейсы: B2G, B2B, B2C — от стартапа до федерального уровня</p>
+
+    <!-- Filter legend -->
+    <div class="portfolio__legend">
+      <span class="legend-item">
+        <span class="legend-dot" style="background: var(--accent-purple)"></span> PM Work
+      </span>
+    </div>
+
+    <div class="portfolio__grid">
+      @for (project of projects; track project.id) {
+        <div class="project-card" [class.project-card--featured]="project.id === 1 || project.id === 3">
+          <div class="project-card__top">
+            <div class="project-card__emoji">{{ project.emoji }}</div>
+            <div class="project-card__meta">
+              <span
+                class="project-card__type mono"
+                [style.color]="getProjectTypeColor(project.type)"
+              >{{ getProjectTypeLabel(project.type) }}</span>
+              @if (project.highlight) {
+                <span class="project-card__highlight" [style.color]="getProjectTypeColor(project.type)">
+                  {{ project.highlight }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <h3 class="project-card__title">{{ project.title }}</h3>
+          <p class="project-card__subtitle mono">{{ project.subtitle }}</p>
+
+          <div class="project-card__tags">
+            @for (tag of project.tags; track tag) {
+              <span class="tag tag--sm">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="project-card__glow" [style.background]="getProjectTypeColor(project.type)"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CERTS ════════════════════════ -->
+<section id="certs" class="certs section">
+  <div class="container">
+    <p class="section-label">04 / сертификаты</p>
+    <h2 class="section-title">Подтверждённая <span class="gradient-text">экспертиза</span></h2>
+
+    <div class="certs__grid">
+      @for (cert of certs; track cert.name) {
+        <div class="cert-card" [style.--c]="cert.color">
+          <div class="cert-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="6"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+            </svg>
+          </div>
+          <div class="cert-card__body">
+            <p class="cert-card__name">{{ cert.name }}</p>
+            <p class="cert-card__org mono">{{ cert.org }}</p>
+          </div>
+          <div class="cert-card__badge">✓</div>
+        </div>
+      }
+    </div>
+
+    <details class="certs__gallery">
+      <summary class="certs__gallery-summary mono">// сканы сертификатов</summary>
+      <div class="certs__gallery-frame">
+        <img
+          src="assets/certs/certs-slide.png"
+          alt="Сертификаты Ирины Мерзляковой"
+          class="certs__gallery-img"
+          loading="lazy"
+        />
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════ FOOTER ════════════════════════ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <span class="footer__logo mono">&lt;IM/&gt;</span>
+      <span class="footer__copy">© 2026 Ирина Мерзлякова</span>
+    </div>
+    <p class="footer__made mono">
+      // Made with Angular 19 + vibe ✨
+    </p>
+  </div>
+</footer>
